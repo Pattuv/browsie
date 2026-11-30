@@ -294,6 +294,13 @@ export const setSpaceGate = (gate: (() => boolean) | null) => {
   spaceGate = gate;
 };
 
+// Stops the request in progress and anything being transcribed or said. Set by the voice layer.
+let stopVoice: (() => void) | null = null;
+
+export const setStopVoice = (stop: (() => void) | null) => {
+  stopVoice = stop;
+};
+
 // The chrome finished its launch animation.
 export const markChromeReady = () => {
   talkReadyAt = Math.min(talkReadyAt, Date.now() + TALK_AFTER_LAUNCH_MS);
@@ -447,6 +454,43 @@ export const attachSpeechOverlay = (view: WebContentsView) => {
 
   host.contentView.addChildView(view);
   placeSpeechPill();
+};
+
+// The browser is closing: recording, speech and the request behind them all stop now. A view outlives its
+// window unless it's closed, so without this it would go on recording or talking with no way to reach it.
+const endSpeech = () => {
+  const view = speechView;
+  // From here on, a recording the view still sends is refused (isSpeechViewContents).
+  speechView = null;
+  speechGeneration += 1;
+
+  if (view && !view.webContents.isDestroyed()) {
+    // close() takes a moment, so mute it first.
+    view.webContents.setAudioMuted(true);
+    view.webContents.close();
+  }
+
+  // Set directly, not through setTalking(false), which would treat this as letting go of Space.
+  talking = false;
+  talkLatch = false;
+  agentVisible = false;
+  speechShown = false;
+  spaceUsed = false;
+  focusBeforeTalk = null;
+  // Space can't start anything while the window closes. The next window's chrome turns it back on.
+  talkReadyAt = Infinity;
+  endCutOff();
+
+  for (const timer of [talkWatchdog, talkLatchTimer, spaceUsedTimer]) {
+    if (timer) {
+      clearTimeout(timer);
+    }
+  }
+
+  talkWatchdog = null;
+  talkLatchTimer = null;
+  spaceUsedTimer = null;
+  stopVoice?.();
 };
 
 // Two corners of the page light up (top-left and bottom-right), then the purple fades out along the edges.
@@ -1986,14 +2030,17 @@ export const attachTabs = (window: BrowserWindow) => {
   window.on('resize', layout);
   // Letting go of space can be missed if the window loses focus while it's held.
   window.on('blur', () => setTalking(false));
+  // 'close' comes first, before macOS has finished leaving full screen. 'closed' covers a window that was
+  // destroyed without it.
+  window.on('close', endSpeech);
   window.on('closed', () => {
+    endSpeech();
+
     for (const tab of tabs) {
       tab.view?.webContents.close();
     }
 
     tabs = [];
-    speechGeneration += 1;
-    speechView = null;
     glassView?.webContents.close();
     glassView = null;
     host = null;

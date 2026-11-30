@@ -123,6 +123,58 @@ describe('conductor', () => {
     expect(t.conductor.mode()).toBe('idle');
   });
 
+  describe('when the browser closes', () => {
+    it('drops a recording that is still being transcribed', async () => {
+      let heard: (text: string) => void = () => undefined;
+      t.speech.transcribe.mockImplementation(() => new Promise<string>((resolve) => (heard = resolve)));
+      const recording = t.conductor.onAudio(wav, 1_200);
+      t.conductor.stopSilently();
+      heard('send the email');
+      await recording;
+      expect(t.host.startTurn).not.toHaveBeenCalled();
+      expect(t.conductor.mode()).toBe('idle');
+    });
+
+    it('aborts the request, and never says its wrap-up', async () => {
+      await t.conductor.onAudio(wav, 1_200);
+      t.conductor.stopSilently();
+      t.turn({ type: 'say', text: 'I stopped.' });
+      t.turn({ type: 'done', ok: false });
+      await flush();
+      expect(t.host.abortTurn).toHaveBeenCalledWith('turn1');
+      expect(t.played).toEqual([]);
+      expect(t.conductor.mode()).toBe('idle');
+    });
+
+    it('stops a reply that is playing, and one still being made', async () => {
+      t.player.auto = false;
+      await t.conductor.onAudio(wav, 1_200);
+      t.turn({ type: 'say', text: 'First part.' });
+      await flush();
+      expect(t.spoken()).toEqual(['First part.']);
+
+      let made: (data: Uint8Array<ArrayBuffer>) => void = () => undefined;
+      t.speech.speak.mockImplementation(() => new Promise((resolve) => (made = resolve)));
+      t.turn({ type: 'say', text: 'Second part.' });
+      t.audio.stop.mockClear();
+      t.conductor.stopSilently();
+      made(new TextEncoder().encode('Second part.'));
+      await flush();
+      expect(t.audio.stop).toHaveBeenCalled();
+      expect(t.spoken()).toEqual(['First part.']);
+    });
+
+    it('drops an open question, so the next recording is a new request', async () => {
+      await t.conductor.onAudio(wav, 1_200);
+      t.task({ type: 'ask_user', question: 'Which one?' });
+      expect(t.conductor.mode()).toBe('awaiting');
+      t.conductor.stopSilently();
+      await t.conductor.onAudio(wav, 1_200);
+      expect(t.host.answer).not.toHaveBeenCalled();
+      expect(t.host.startTurn).toHaveBeenCalledTimes(2);
+    });
+  });
+
   it('goes idle on its own if the player never reports back', async () => {
     vi.useFakeTimers();
     try {

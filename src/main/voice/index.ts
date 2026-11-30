@@ -1,6 +1,6 @@
 import { ipcMain } from 'electron';
 import { getAccountId } from '../auth/session';
-import { getBrowserState, isSpeechViewContents, sendToChrome, sendToSpeechView, setAgentVisible, setSpaceGate, settleTalkLatch } from '../browser/tabs';
+import { getBrowserState, isSpeechViewContents, sendToChrome, sendToSpeechView, setAgentVisible, setSpaceGate, setStopVoice, settleTalkLatch } from '../browser/tabs';
 import { readAiKey } from '../data/aiKey';
 import { getAgentHost } from '../agent';
 import { FALLBACK_IDS, type FallbackId } from '../../shared/agent/fallbacks';
@@ -55,6 +55,8 @@ const getConductor = () => {
 export const startVoice = () => {
   // Before the agent has run anything there's nothing to stop, so a press just talks.
   setSpaceGate(() => conductor?.onSpacePress() ?? false);
+  // Quitting the browser.
+  setStopVoice(() => conductor?.stopSilently());
 
   ipcMain.handle('voice:audio', async (event, wav: unknown, durationMs: unknown) => {
     if (!isSpeechViewContents(event.sender)) throw new Error('Blocked voice:audio from outside the speech view.');

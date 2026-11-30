@@ -370,6 +370,9 @@ export const createConductor = (deps: ConductorDeps) => {
   return {
     mode: () => mode,
 
+    // The browser is closing: stop everything, in any mode, and say nothing about it.
+    stopSilently: () => stop(true),
+
     // Space pressed (a fresh press, not a repeat). True means it was used to stop, so don't open the mic.
     // The player finished everything it was given for this epoch.
     noteQuiet(playedEpoch: number, count: number) {
