@@ -186,59 +186,64 @@ function BrowserChrome() {
   };
 
   return (
-    // Solid gray at first. Once loaded, the chrome's frame scales and blurs in behind the splash.
-    // chrome-waiting freezes every entrance inside it until the glass starts clearing.
-    <div
-      className={`browser-chrome relative h-screen overflow-hidden ${phase === 'loaded' ? 'chrome-waiting' : ''} ${
-        restored ? 'chrome-restored' : ''
-      }`}
-    >
-      {showChrome && (
-        <div className="chrome-materialize absolute inset-0 bg-(--chrome-bar)">
-          <AgentHighlight />
-          <TabStrip style={{ animationDelay: `${STRIP_DELAY}ms` }} />
-          <main
-            id="browser-chrome-card"
-            className="absolute inset-x-0 bottom-0 top-12 flex flex-col overflow-hidden bg-white"
-          >
-            <Toolbar
-              tab={activeTab}
-              entranceDelay={TOOLBAR_DELAY}
-              sessionOpen={sessionOpen}
-              onToggleSession={() => setSessionOpen((open) => !open)}
-            />
-            <BookmarksBar style={{ animationDelay: `${TOOLBAR_DELAY + 60}ms` }} />
-            {/* The page area shrinks when the session sidebar is open. Websites are laid exactly over it. */}
-            <div className="flex min-h-0 flex-1">
-              <div ref={viewportRef} className="browser-viewport relative min-h-0 min-w-0 flex-1">
-                {/* Keyed by tab, so each tab gets its own page. */}
-                {activeTab?.url === null && activeTab.page === 'history' && <HistoryPage key={activeTab.id} />}
-                {activeTab?.url === null && activeTab.page === 'bookmarks' && <BookmarksPage key={activeTab.id} />}
-                {activeTab?.url === null && activeTab.page === 'settings' && <SettingsPage key={activeTab.id} />}
-                {activeTab?.url === null && activeTab.page === 'newtab' && (
-                  <NewTab
-                    key={activeTab.id}
-                    entranceDelay={newTabEntranceDelay(activeTab.id)}
-                    launched={phase === 'ready'}
-                  />
-                )}
-                {/* Freeze-frame of the website while a popover has the real page hidden (see setChromeOverlay). */}
-                {pageSnapshot && activeTab?.url !== null && (
-                  <img
-                    src={pageSnapshot}
-                    alt=""
-                    draggable={false}
-                    className="pointer-events-none absolute inset-0 h-full w-full"
-                  />
-                )}
+    // What shows behind the rounded corners. Not bg-black, which turns white on the dark appearances.
+    <div className="bg-[#000000]">
+      {/* Solid gray at first. Once loaded, the chrome's frame scales and blurs in behind the splash.
+          chrome-waiting freezes every entrance inside it until the glass starts clearing.
+          On macOS the window fills the screen (full screen or kiosk), so the top corners are rounded here.
+          Websites start below the tab strip, so they never reach them. */}
+      <div
+        className={`browser-chrome smooth relative h-screen overflow-hidden bg-[#111111] mac:rounded-t-[30px] ${phase === 'loaded' ? 'chrome-waiting' : ''} ${
+          restored ? 'chrome-restored' : ''
+        }`}
+      >
+        {showChrome && (
+          <div className="chrome-materialize absolute inset-0 bg-(--chrome-bar)">
+            <AgentHighlight />
+            <TabStrip style={{ animationDelay: `${STRIP_DELAY}ms` }} />
+            <main
+              id="browser-chrome-card"
+              className="absolute inset-x-0 bottom-0 top-12 flex flex-col overflow-hidden bg-white"
+            >
+              <Toolbar
+                tab={activeTab}
+                entranceDelay={TOOLBAR_DELAY}
+                sessionOpen={sessionOpen}
+                onToggleSession={() => setSessionOpen((open) => !open)}
+              />
+              <BookmarksBar style={{ animationDelay: `${TOOLBAR_DELAY + 60}ms` }} />
+              {/* The page area shrinks when the session sidebar is open. Websites are laid exactly over it. */}
+              <div className="flex min-h-0 flex-1">
+                <div ref={viewportRef} className="browser-viewport relative min-h-0 min-w-0 flex-1">
+                  {/* Keyed by tab, so each tab gets its own page. */}
+                  {activeTab?.url === null && activeTab.page === 'history' && <HistoryPage key={activeTab.id} />}
+                  {activeTab?.url === null && activeTab.page === 'bookmarks' && <BookmarksPage key={activeTab.id} />}
+                  {activeTab?.url === null && activeTab.page === 'settings' && <SettingsPage key={activeTab.id} />}
+                  {activeTab?.url === null && activeTab.page === 'newtab' && (
+                    <NewTab
+                      key={activeTab.id}
+                      entranceDelay={newTabEntranceDelay(activeTab.id)}
+                      launched={phase === 'ready'}
+                    />
+                  )}
+                  {/* Freeze-frame of the website while a popover has the real page hidden (see setChromeOverlay). */}
+                  {pageSnapshot && activeTab?.url !== null && (
+                    <img
+                      src={pageSnapshot}
+                      alt=""
+                      draggable={false}
+                      className="pointer-events-none absolute inset-0 h-full w-full"
+                    />
+                  )}
+                </div>
+                <SessionSidebar open={sessionOpen} onClose={() => setSessionOpen(false)} />
               </div>
-              <SessionSidebar open={sessionOpen} onClose={() => setSessionOpen(false)} />
-            </div>
-          </main>
-        </div>
-      )}
+            </main>
+          </div>
+        )}
 
-      {phase !== 'ready' && phase !== 'restoring' && <SplashScreen leaving={phase === 'reveal'} />}
+        {phase !== 'ready' && phase !== 'restoring' && <SplashScreen leaving={phase === 'reveal'} />}
+      </div>
     </div>
   );
 }

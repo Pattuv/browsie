@@ -50,10 +50,11 @@ function SplashScreen({ leaving }: SplashScreenProps) {
   }, [leaving]);
 
   return (
+    // absolute, not fixed: fixed would escape the browser's rounded top corners on macOS.
     <div
       role="status"
       aria-live="polite"
-      className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden ${
+      className={`absolute inset-0 z-50 flex items-center justify-center overflow-hidden ${
         leaving ? "splash-leaving pointer-events-none" : ""
       }`}
     >

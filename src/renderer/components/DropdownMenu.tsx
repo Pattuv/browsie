@@ -79,7 +79,7 @@ const PANEL_STYLES = {
 // Lines the panel up with its trigger, and sets the gap below it.
 const PANEL_ALIGN = {
   menu: { left: '-left-2 mt-3', right: '-right-3 mt-3' },
-  about: { left: '-left-1 mt-5.5', right: '-right-1 mt-5.5' },
+  about: { left: '-left-1 mt-4.5', right: '-right-1 mt-4.5' },
 };
 
 /** The white, smoothed-corner popover behind the profile, utility and site info menus. */

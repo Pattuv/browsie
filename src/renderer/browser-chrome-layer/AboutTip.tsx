@@ -25,7 +25,7 @@ function AboutTip() {
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={toggle}
-          className="app-region-no-drag flex h-6 cursor-pointer items-center justify-center transition-transform duration-150 ease-out active:scale-90"
+          className="app-region-no-drag flex h-8 cursor-pointer items-center justify-center transition-transform duration-150 ease-out active:scale-90"
         >
           <img src={boldMascot} alt="" draggable={false} className="theme-invert h-full w-auto max-w-none" />
         </button>
