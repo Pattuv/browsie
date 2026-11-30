@@ -66,19 +66,20 @@ type DropdownMenuProps = {
   role?: 'menu' | 'dialog';
   /** What screen readers call the panel. */
   label?: string;
-  /** tip: the small black card the (i) tooltips use, sized to its contents (widthClassName is ignored). */
-  variant?: 'menu' | 'tip';
+  /** about: the illustrated version card (about-card in index.css). It has its own size, so widthClassName is ignored. */
+  variant?: 'menu' | 'about';
 };
 
 const PANEL_STYLES = {
   menu: 'gap-1.5 rounded-[34px] border border-zinc-200 bg-white p-3 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.25)]',
-  tip: 'w-max items-start gap-2.5 rounded-[20px] bg-black p-3.5 text-left text-xs font-normal leading-snug tracking-tight text-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.5)]',
+  about:
+    'about-card h-[82px] w-58 items-start gap-[11px] rounded-[28px] bg-black px-4.5 pt-[17px] text-left text-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.5)]',
 };
 
-// Lines the panel up with its trigger. A menu hangs past it by its own padding; a tip sits flush.
+// Lines the panel up with its trigger, and sets the gap below it.
 const PANEL_ALIGN = {
-  menu: { left: '-left-2', right: '-right-3' },
-  tip: { left: 'left-0', right: 'right-0' },
+  menu: { left: '-left-2 mt-3', right: '-right-3 mt-3' },
+  about: { left: '-left-1 mt-5.5', right: '-right-1 mt-5.5' },
 };
 
 /** The white, smoothed-corner popover behind the profile, utility and site info menus. */
@@ -172,7 +173,7 @@ function DropdownMenu({
               }
             }}
             className={`${closing ? 'exit-blur-fast pointer-events-none' : 'enter-blur-fast'} smooth app-region-no-drag absolute z-40 flex flex-col ${variant === 'menu' ? widthClassName : ''} ${PANEL_STYLES[variant]} ${
-              panelTarget ? 'top-3 right-3' : `${PANEL_ALIGN[variant][align]} top-full mt-3`
+              panelTarget ? 'top-3 right-3' : `${PANEL_ALIGN[variant][align]} top-full`
             }`}
           >
             {children(close)}

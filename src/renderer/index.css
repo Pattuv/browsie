@@ -146,6 +146,41 @@
     filter: none;
   }
 
+  /* The version card behind the Browsie icon: the New Tab art from the opposite appearance, cropped to
+     its right-hand petals. It fades in from its own background color, solid at the left edge and gone
+     5/8 of the way across. The steps between ease it, so the left-hand petals stay hidden behind the text. */
+  .about-card {
+    --about-fade: #212021;
+    --about-art: url("./assets/backgrounds/dark.png");
+    background-image:
+      linear-gradient(
+        to right,
+        var(--about-fade),
+        color-mix(in srgb, var(--about-fade) 96%, transparent) 25%,
+        color-mix(in srgb, var(--about-fade) 80%, transparent) 40%,
+        color-mix(in srgb, var(--about-fade) 40%, transparent) 52%,
+        transparent 62.5%
+      ),
+      var(--about-art);
+    background-position: 0 0, center 75%;
+    background-size: 100% 100%, 100% auto;
+    background-repeat: no-repeat;
+  }
+
+  html[data-theme="dark"] .about-card {
+    --about-fade: #fefefe;
+    --about-art: url("./assets/backgrounds/light.png");
+  }
+
+  /* Plain surface and full-strength text, like the New Tab page. */
+  html[data-theme="high-contrast"] .about-card {
+    background-image: none;
+  }
+
+  html[data-theme="high-contrast"] .about-card-version {
+    color: var(--color-white) !important;
+  }
+
   /* spinner.svg is white artwork. On the session panel it reads as gray, and stays light on dark surfaces. */
   .session-mark {
     filter: invert(1);
