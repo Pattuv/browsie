@@ -66,6 +66,19 @@ type DropdownMenuProps = {
   role?: 'menu' | 'dialog';
   /** What screen readers call the panel. */
   label?: string;
+  /** tip: the small black card the (i) tooltips use, sized to its contents (widthClassName is ignored). */
+  variant?: 'menu' | 'tip';
+};
+
+const PANEL_STYLES = {
+  menu: 'gap-1.5 rounded-[34px] border border-zinc-200 bg-white p-3 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.25)]',
+  tip: 'w-max items-start gap-2.5 rounded-[20px] bg-black p-3.5 text-left text-xs font-normal leading-snug tracking-tight text-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.5)]',
+};
+
+// Lines the panel up with its trigger. A menu hangs past it by its own padding; a tip sits flush.
+const PANEL_ALIGN = {
+  menu: { left: '-left-2', right: '-right-3' },
+  tip: { left: 'left-0', right: 'right-0' },
 };
 
 /** The white, smoothed-corner popover behind the profile, utility and site info menus. */
@@ -79,6 +92,7 @@ function DropdownMenu({
   className = 'relative',
   role = 'menu',
   label,
+  variant = 'menu',
 }: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
   // Still mounted while the blur-out plays; unmounted when that animation ends.
@@ -157,8 +171,8 @@ function DropdownMenu({
                 setClosing(false);
               }
             }}
-            className={`${closing ? 'exit-blur-fast pointer-events-none' : 'enter-blur-fast'} smooth app-region-no-drag absolute z-40 flex ${widthClassName} flex-col gap-1.5 rounded-[34px] border border-zinc-200 bg-white p-3 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.25)] ${
-              panelTarget ? 'top-3 right-3' : `${align === 'left' ? '-left-2' : '-right-3'} top-full mt-3`
+            className={`${closing ? 'exit-blur-fast pointer-events-none' : 'enter-blur-fast'} smooth app-region-no-drag absolute z-40 flex flex-col ${variant === 'menu' ? widthClassName : ''} ${PANEL_STYLES[variant]} ${
+              panelTarget ? 'top-3 right-3' : `${PANEL_ALIGN[variant][align]} top-full mt-3`
             }`}
           >
             {children(close)}

@@ -81,7 +81,9 @@ function BookmarksBar({ style }: { style?: CSSProperties }) {
     <nav
       aria-label="Bookmarks bar"
       onContextMenu={(event) => showMenu(event)}
-      className="chrome-item relative flex h-9 shrink-0 items-center border-b border-zinc-200/70 px-2.5"
+      className={`chrome-item relative flex h-9 shrink-0 items-center border-b px-2.5 ${
+        onNewTab ? 'border-transparent' : 'border-zinc-200/70'
+      }`}
       style={style}
     >
       <div ref={rowRef} className="flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden">

@@ -221,8 +221,11 @@ function Toolbar({ tab, entranceDelay, sessionOpen, onToggleSession }: ToolbarPr
   });
 
   return (
+    // On the New Tab page the bar blends into the page. The border only turns clear, so nothing shifts.
     <div
-      className={`relative flex h-12 shrink-0 items-center border-b border-zinc-200/70 px-2.5 ${locked ? "pointer-events-none" : ""}`}
+      className={`relative flex h-12 shrink-0 items-center border-b px-2.5 ${
+        tab?.page === "newtab" ? "border-transparent" : "border-zinc-200/70"
+      } ${locked ? "pointer-events-none" : ""}`}
     >
       <div className="chrome-item flex items-center gap-0.5" style={delay(0)}>
         <IconButton

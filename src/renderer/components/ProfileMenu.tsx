@@ -8,8 +8,6 @@ import PrimaryButton from './PrimaryButton';
 import SignOutDialog from './SignOutDialog';
 
 const OPENROUTER_BILLING_URL = 'https://openrouter.ai/settings/credits';
-// Where the user edits their key's spending cap.
-const OPENROUTER_KEYS_URL = 'https://openrouter.ai/settings/keys';
 
 // The Google profile photo main downloaded at sign-in (a data: URL), or a grey placeholder.
 function Avatar({
@@ -46,11 +44,13 @@ type InfoTipProps = {
   side: 'left' | 'top';
   iconSize: number;
   children: ReactNode;
-  action: { label: string; onClick?: () => void };
+  /** A button under the text. Leave out for a tip that only explains. */
+  action?: { label: string; onClick: () => void };
 };
 
 // An (i) that opens a small black card on hover or focus. The card's padding bridges the gap to the
-// icon, so the pointer can travel into it and press its button.
+// icon, so the pointer can travel into it and press its button, if it has one. Its text wraps even where the label
+// it sits in doesn't (whitespace-nowrap is inherited).
 function InfoTip({ side, iconSize, children, action }: InfoTipProps) {
   return (
     <span tabIndex={0} aria-label="More info" className="group/tip relative flex cursor-default outline-none">
@@ -63,15 +63,17 @@ function InfoTip({ side, iconSize, children, action }: InfoTipProps) {
             : 'bottom-full left-1/2 -translate-x-1/2 pb-2.5'
         }`}
       >
-        <span className="smooth flex w-60 flex-col gap-2.5 rounded-[20px] bg-black p-3.5 text-left text-xs font-normal leading-snug tracking-tight text-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.5)]">
+        <span className="smooth flex w-60 flex-col gap-2.5 rounded-[20px] bg-black p-3.5 text-left text-xs font-normal whitespace-normal leading-snug tracking-tight text-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.5)]">
           <span>{children}</span>
-          <button
-            type="button"
-            onClick={action.onClick}
-            className="smooth h-8 w-full cursor-pointer rounded-[13px] bg-white text-xs font-medium text-black transition-transform duration-200 ease-out active:scale-[0.98]"
-          >
-            {action.label}
-          </button>
+          {action && (
+            <button
+              type="button"
+              onClick={action.onClick}
+              className="smooth h-8 w-full cursor-pointer rounded-[13px] bg-white text-xs font-medium text-black transition-transform duration-200 ease-out active:scale-[0.98]"
+            >
+              {action.label}
+            </button>
+          )}
         </span>
       </span>
     </span>
@@ -196,13 +198,12 @@ function UsageCard() {
         {/* The label never wraps; a long amount wraps inside its own column instead of pushing the card wider. */}
         <div className="flex items-center justify-between gap-2">
           <dt className="flex shrink-0 items-center gap-1 whitespace-nowrap text-zinc-400">
-            {/* The cap lives on the Browsie key in their OpenRouter dashboard. */}
             <InfoTip
               side="left"
               iconSize={13}
               action={{
                 label: 'Configure spending cap',
-                onClick: () => window.browsie?.openExternal(OPENROUTER_KEYS_URL),
+                onClick: () => window.browsie?.openExternal(OPENROUTER_BILLING_URL),
               }}
             >
               Your spending cap is the most Browsie&rsquo;s AI can spend from your OpenRouter credit balance. Once
@@ -238,7 +239,7 @@ function LockdownRow() {
     }
   };
 
-  // Stop the (i) from toggling: its tooltip and button live in this wrapper.
+  // Stop the (i) from toggling: its tooltip lives in this wrapper.
   const ignoreTip = (event: { stopPropagation: () => void }) => {
     event.stopPropagation();
   };
@@ -262,14 +263,13 @@ function LockdownRow() {
           )}
           <span className="flex items-center gap-1.5">
             Lockdown Mode
-            {/* Settings panel lands later. */}
             <span
               className="flex cursor-default text-zinc-600"
               onClick={ignoreTip}
               onPointerDown={ignoreTip}
               onKeyDown={ignoreTip}
             >
-              <InfoTip side="top" iconSize={14} action={{ label: 'Change this in settings' }}>
+              <InfoTip side="top" iconSize={14}>
                 When Lockdown Mode is on, the browser is only usable by the agent. The agent only works when
                 Lockdown Mode is on.
               </InfoTip>

@@ -315,14 +315,14 @@ function NewTab({ entranceDelay: initialDelay, launched }: NewTabProps) {
           type="button"
           role="link"
           onClick={() => browser?.newTab(GUIDE_URL)}
-          className="chrome-item absolute left-4 top-4 text-xs text-zinc-500 underline underline-offset-2 transition-colors duration-150 hover:text-zinc-900"
+          className="chrome-item absolute left-4 top-0 h-8 text-xs text-zinc-500 underline underline-offset-2 transition-colors duration-150 hover:text-zinc-900"
           style={delay(0)}
         >
           Need help?
         </button>
 
         <div
-          className="chrome-item absolute right-4 top-3 flex items-center gap-1"
+          className="chrome-item absolute right-4 top-0 flex items-center gap-1"
           style={delay(40)}
         >
           <GoogleAppsMenu />

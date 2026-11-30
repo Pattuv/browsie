@@ -135,6 +135,17 @@
     filter: invert(1);
   }
 
+  /* The same black artwork on a bg-black card, which is black in light and turns white on the dark
+     appearances. So it's the other way around. */
+  .theme-invert-on-black {
+    filter: invert(1);
+  }
+
+  html[data-theme="dark"] .theme-invert-on-black,
+  html[data-theme="high-contrast"] .theme-invert-on-black {
+    filter: none;
+  }
+
   /* spinner.svg is white artwork. On the session panel it reads as gray, and stays light on dark surfaces. */
   .session-mark {
     filter: invert(1);
@@ -606,6 +617,8 @@
   html[data-theme="dark"] .newtab-backdrop {
     background-color: #212021;
     background-image: url("./assets/backgrounds/dark.png");
+    /* The art is darker than the toolbar, which has no border here. Fade it in so no edge shows between them. */
+    mask-image: linear-gradient(to bottom, transparent, black 10rem);
   }
 
   html[data-theme="high-contrast"] .newtab-backdrop {

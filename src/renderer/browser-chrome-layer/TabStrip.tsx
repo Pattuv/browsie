@@ -1,11 +1,11 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Globe, LockFilled, LockOpen, Plus, VolumeX, X } from "../icons";
+import AboutTip from "./AboutTip";
 import IconButton from "./IconButton";
 import VoiceStatus from "./VoiceStatus";
 import ProfileMenu from "../components/ProfileMenu";
 import UtilityMenu from "./UtilityMenu";
 import { trackChromeMenu, useBrowserStore, useLockdownStore } from "../stores/browserStore";
-import Mascot from "../components/Mascot";
 
 // The site's icon, or the globe until one arrives (or if it won't decode).
 function TabIcon({ favicon }: { favicon: string | null }) {
@@ -509,7 +509,7 @@ function TabStrip({ style }: TabStripProps) {
         className="absolute inset-x-0 bottom-0 h-px bg-(--chrome-border)"
         aria-hidden="true"
       />
-      <Mascot className="mb-1.5 h-6 w-6 shrink-0" />
+      <AboutTip />
 
       <div
         ref={listRef}
