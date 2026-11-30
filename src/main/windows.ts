@@ -40,13 +40,32 @@ const disableZoom = (webContents: Electron.WebContents) => {
   });
 };
 
-// Packaged builds get the icon baked in by forge.config.js. `npm start` runs stock Electron, so set it by hand.
-const DEV_ICONS_DIR = "src/renderer/assets/icons";
+// Packaged macOS and Windows builds get the icon baked in by forge.config.js. `npm start` runs stock
+// Electron, so set it by hand. Linux can't bake one in, so its windows always need the PNG.
+const devIconPath = (file: string) => path.join(app.getAppPath(), "src/renderer/assets/icons", file);
 
-const devIconPath = (file: string) =>
-  app.isPackaged ? undefined : path.join(app.getAppPath(), DEV_ICONS_DIR, file);
+const linuxIconPath = () =>
+  // forge.config.js copies this file next to the asar.
+  app.isPackaged ? path.join(process.resourcesPath, "512x512.png") : devIconPath("linux/icons/512x512.png");
 
-const appIcon = () => devIconPath(isMac ? "macos/icon.icns" : "windows/icon.ico");
+/** The window and taskbar icon. macOS has no window icons: it uses the Dock's (see setDevDockIcon). */
+const appIcon = () => {
+  if (process.platform === "linux") {
+    return linuxIconPath();
+  }
+
+  return isMac || app.isPackaged ? undefined : devIconPath("windows/icon.ico");
+};
+
+/**
+ * `npm start` on macOS: swap Electron's Dock icon for ours. Electron can't load .icns here, so dock.png is
+ * the same image. Keep its transparent margin: the Dock draws this one as is, so without it, it's oversized.
+ */
+export const setDevDockIcon = () => {
+  if (isMac && !app.isPackaged) {
+    app.dock?.setIcon(devIconPath("macos/dock.png"));
+  }
+};
 
 /**
  * Shared chrome: hidden title bar.

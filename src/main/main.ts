@@ -12,7 +12,7 @@ import { startSync } from './data/syncEngine';
 import { registerIpc } from './ipc';
 import { startSystemVolume, stopSystemVolume } from './systemVolume';
 import { startVoice } from './voice';
-import { createWindow, getBrowserWindow, setAppMenu, shouldQuitOnLastWindow } from './windows';
+import { createWindow, getBrowserWindow, setAppMenu, setDevDockIcon, shouldQuitOnLastWindow } from './windows';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -55,6 +55,7 @@ app.whenReady().then(() => {
   registerIpc();
   startVoice();
   setAppMenu();
+  setDevDockIcon();
   createWindow();
   startSync();
   verifySession();
