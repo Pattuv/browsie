@@ -1,11 +1,8 @@
-import { version } from '../../../package.json';
+import { RELEASE } from '../../shared/release';
 import boldMascot from '../assets/boldmascot.svg';
 import wordmark from '../assets/wordmark.svg';
 import DropdownMenu from '../components/DropdownMenu';
 import { trackChromeMenu } from '../stores/browserStore';
-
-// The release's name. The number next to it comes from package.json.
-const RELEASE_NAME = 'Cirrus';
 
 // Module-level so it's the same function every render (see TabStrip).
 const handleOpenChange = trackChromeMenu('about');
@@ -39,10 +36,10 @@ function AboutTip() {
           <img src={wordmark} alt="Browsie" draggable={false} className="theme-invert-on-black h-[23px] w-auto" />
           <span className="flex items-center gap-1.5 leading-none">
             <span className="about-card-version text-xs leading-none tracking-tight text-white/65">
-              {RELEASE_NAME} v{version}
+              {RELEASE.name} v{RELEASE.version}
             </span>
             <span className="rounded-[4px] bg-white/80 px-1 py-[2.5px] text-[10px] leading-none font-medium text-black">
-              BETA
+              {RELEASE.stage.toUpperCase()}
             </span>
           </span>
         </>

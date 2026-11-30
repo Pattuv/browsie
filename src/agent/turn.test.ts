@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { LlmResponse } from '../shared/agent/llm';
 import type { TaskResult, TurnEvent } from '../shared/agent/protocol';
+import { RELEASE } from '../shared/release';
 import { parseClassification } from './classifier';
 import { createSessionStore } from './sessionStore';
 import { runTurn, type TurnDeps } from './turn';
@@ -64,6 +65,14 @@ describe('verbal engine', () => {
 });
 
 describe('runTurn', () => {
+  it.each(['CHAT', 'HELP'])('tells the %s lane which version Browsie is', async (label) => {
+    const t = setup([`{"label":"${label}","confidence":0.9}`, 'An answer.']);
+    await t.run('what version are you?');
+    // The first call is the classifier; the second is the lane that answers.
+    const prompt = JSON.stringify(vi.mocked(t.deps.llm).mock.calls[1][0].messages[0]);
+    expect(prompt).toContain(`Browsie ${RELEASE.name}, version ${RELEASE.version}, a ${RELEASE.stage} release`);
+  });
+
   it('answers chat directly, and remembers the turn', async () => {
     const t = setup(['{"label":"CHAT","confidence":0.9}', 'Hello! How can I help?']);
     await t.run('hello');
