@@ -1,5 +1,6 @@
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
+const devAppName = require('./devscripts/devAppName');
 
 const ICONS_DIR = 'src/renderer/assets/icons';
 const LINUX_ICONS_DIR = `${ICONS_DIR}/linux/icons`;
@@ -57,6 +58,7 @@ module.exports = {
     },
   ],
   plugins: [
+    devAppName,
     {
       name: '@electron-forge/plugin-vite',
       config: {

@@ -2,7 +2,7 @@
   "name": "browsie-browser",
   "productName": "Browsie",
   "desktopName": "browsie-browser.desktop",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "An agentic browser designed for visually impaired users.",
   "main": ".vite/build/main.js",
   "private": true,
