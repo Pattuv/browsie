@@ -1,6 +1,6 @@
 # Browsie Cirrus v0.1.2 (beta)
 
-The first release of Browsie with installers for Windows and macOS. Browsie is a voice-controlled AI browser for blind and low-vision users. A sighted caretaker sets it up, and then the person using it controls everything by voice.
+The first release of Browsie with installers for Windows and macOS. Browsie is a voice-controlled AI browser for blind and low-vision users. A sighted caregiver sets it up, and then the person using it controls everything by voice.
 
 > **Note:** Browsie is in beta. The installers aren't code-signed yet, so Windows and macOS show a warning the first time Browsie opens. On Windows, click **More info**, then **Run anyway**. On macOS, try to open Browsie once, then go to System Settings → Privacy & Security, click **Open Anyway** next to the Browsie message, and confirm. See the [Setup Guide](https://browsie.org/setup-guide) for setting Browsie up.
 
@@ -58,7 +58,7 @@ The first release of Browsie with installers for Windows and macOS. Browsie is a
 - **Dark mode reaches websites:** sites that have a dark design, Google Search included, follow Browsie's appearance.
 
 ### Setup and accounts
-- Guided caretaker onboarding: Google sign-in, a setup guide, microphone access, an OpenRouter key, Google permissions, appearance, and a final confirmation.
+- Guided caregiver onboarding: Google sign-in, a setup guide, microphone access, an OpenRouter key, Google permissions, appearance, and a final confirmation.
 - On first launch, a tab signs the browser in to Google websites. Closing it asks first, and you can sign in again any time from Settings → Integrations.
 - Google OAuth with PKCE, sandboxed so websites can't reach it.
 - If a Google sign-in expires, Browsie returns to the sign-in screen and says why, with no reset needed.

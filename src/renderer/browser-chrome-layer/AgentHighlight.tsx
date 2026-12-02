@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useBrowserStore } from '../stores/browserStore';
 
 // When the agent uses a chrome control (opens a tab, types in the address bar, goes back), that control
-// pulses, so a caretaker watching can follow what Browsie is doing. Cosmetic only: renders nothing itself.
+// pulses, so a caregiver watching can follow what Browsie is doing. Cosmetic only: renders nothing itself.
 
 const SELECTORS: Partial<Record<AgentUiActivity['target'], string>> = {
   address: 'input[aria-label="Search or enter address"]',

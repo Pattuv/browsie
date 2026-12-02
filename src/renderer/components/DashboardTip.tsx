@@ -13,7 +13,7 @@ export type Tip = {
 const TIPS: Tip[] = [
   { before: "Switch between user types anytime with", highlight: "Change mode", after: "in the profile menu" },
   { before: "Keep an eye on AI credits with", highlight: "Check Openrouter billing", after: "in the profile menu" },
-  { before: "New to caretaking? The", highlight: "support guide", after: "walks you through helping with Browsie" },
+  { before: "New to caregiving? The", highlight: "support guide", after: "walks you through helping with Browsie" },
   { before: "Your settings are backed up to", highlight: "Google Drive", after: "so they follow you to any computer" },
   { before: "Sharing this computer? Use", highlight: "Log out", after: "in the profile menu when you're done" },
 ];

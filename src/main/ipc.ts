@@ -120,7 +120,7 @@ export const registerIpc = () => {
   handle('data:update', (_event, patch: unknown) => {
     // Independent mode is stubbed in the UI until that experience ships.
     if ((patch as AppDataPatch | null)?.userMode === 'independent') {
-      throw new Error('Only caretaker mode is available right now.');
+      throw new Error('Only caregiver mode is available right now.');
     }
 
     return updateData(patch);

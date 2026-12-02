@@ -27,7 +27,11 @@ let stored: StoredData;
 // Main-process listeners (the sync engine), told about every local edit.
 const localChangeListeners = new Set<() => void>();
 
-const isUserMode = (value: unknown): value is UserMode => value === 'caretaker' || value === 'independent';
+const isUserMode = (value: unknown): value is UserMode => value === 'caregiver' || value === 'independent';
+
+// Saved data and Drive copies from before the rename say 'caretaker'; read that as 'caregiver'.
+const LEGACY_CAREGIVER = 'caretaker';
+const migrateUserMode = (value: unknown) => (value === LEGACY_CAREGIVER ? 'caregiver' : value);
 
 const readJson = (filePath: string): unknown => {
   try {
@@ -50,11 +54,17 @@ export const loadLocalStore = () => {
 
   if (existing?.schemaVersion === 1) {
     // Files written before sync existed have no bookkeeping yet.
-    stored = { ...existing, dirty: existing.dirty ?? false, lastSyncedAt: existing.lastSyncedAt ?? null };
+    const userMode = migrateUserMode(existing.userMode);
+    stored = {
+      ...existing,
+      userMode: isUserMode(userMode) ? userMode : null,
+      dirty: existing.dirty ?? false,
+      lastSyncedAt: existing.lastSyncedAt ?? null,
+    };
     return;
   }
 
-  const legacyMode = (readJson(legacyUserModePath()) as { mode?: unknown } | null)?.mode;
+  const legacyMode = migrateUserMode((readJson(legacyUserModePath()) as { mode?: unknown } | null)?.mode);
   stored = {
     schemaVersion: 1,
     updatedAt: new Date().toISOString(),
@@ -85,7 +95,9 @@ const validatePatch = (patch: unknown): AppDataPatch => {
   if (Object.keys(unknownFields).length > 0) {
     throw new Error(`Unknown data fields: ${Object.keys(unknownFields).join(', ')}`);
   }
-  if (userMode !== undefined && !isUserMode(userMode)) {
+  // Null is "no mode chosen", which is what every install has since the mode picker went away. Refusing it
+  // made applyRemote reject every Drive copy, and the sync engine then overwrote Drive with this device's.
+  if (userMode !== undefined && userMode !== null && !isUserMode(userMode)) {
     throw new Error('Invalid userMode.');
   }
   if (settings !== undefined && (typeof settings !== 'object' || settings === null || Array.isArray(settings))) {
@@ -154,7 +166,7 @@ export const applyRemote = (remote: unknown) => {
 
   let changes: AppDataPatch;
   try {
-    changes = validatePatch({ userMode: doc.userMode ?? null, settings: doc.settings ?? {} });
+    changes = validatePatch({ userMode: migrateUserMode(doc.userMode ?? null), settings: doc.settings ?? {} });
   } catch {
     return false;
   }

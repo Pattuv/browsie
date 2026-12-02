@@ -7,7 +7,7 @@ Browsie is an agentic browser that navigates the web for those who cannot see.
 ## Project Overview
 Browsie is a new paradigm in how those with low-vision navigate a digital environment. While traditional screen-readers are highly practical, they have a high learning curve and are not suitable for all types of users. Browsie solves this with it's primary interface: Browsie Agent. This agent verbally speaks to the user conversationally, powered by frontier ElevenLabs TTS to provide a natural experience. The agent navigates the browser and webpages for the user.
 
-Browsie follows a bifurcated user model, meaning it is designed to be set up and monitored by a sighted caretaker before being handed off to the assisted individual (visually impaired). 
+Browsie follows a bifurcated user model, meaning it is designed to be set up and monitored by a sighted caregiver before being handed off to the assisted individual (visually impaired). 
 
 Browsie syncs with your Google Account (Oauth), syncs data in Drive, and connects to your calendar and Gmail via MCP.
 

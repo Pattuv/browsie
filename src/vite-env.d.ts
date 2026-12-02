@@ -38,7 +38,7 @@ declare module '*.wav' {
   export default src;
 }
 
-type UserMode = 'caretaker' | 'independent';
+type UserMode = 'caregiver' | 'independent';
 
 // Everything the UI is ever told about the signed-in user. Never tokens or Google IDs.
 type AuthSession = {
@@ -148,7 +148,7 @@ type BrowserTab = {
   agent: boolean;
 };
 
-// Which chrome control the agent used, so the chrome can pulse it for a caretaker watching. Cosmetic only.
+// Which chrome control the agent used, so the chrome can pulse it for a caregiver watching. Cosmetic only.
 type AgentUiActivity = {
   target: 'tab' | 'address' | 'back' | 'forward' | 'reload' | 'zoom' | 'bookmarks' | 'history';
   label: string;

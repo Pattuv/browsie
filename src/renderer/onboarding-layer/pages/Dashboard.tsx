@@ -101,8 +101,8 @@ function Dashboard() {
   const [showButton, setShowButton] = useState(false);
   const [showCard, setShowCard] = useState(false);
   const [showNotch, setShowNotch] = useState(false);
-  // Caretaker is the only mode (the picker is gone); older installs may have it saved, new ones have null.
-  const mode = useDataStore((state) => state.userMode) ?? "caretaker";
+  // Caregiver is the only mode (the picker is gone); older installs may have it saved, new ones have null.
+  const mode = useDataStore((state) => state.userMode) ?? "caregiver";
   const firstName = useAuthStore((state) => state.firstName);
   const googleServices = useAuthStore((state) => state.googleServices);
   const googleMissing = Boolean(googleServices) && !Object.values(googleServices ?? {}).every(Boolean);
@@ -254,7 +254,7 @@ function Dashboard() {
             ref={titleRef}
             className={`shrink-0 text-[2.6rem] text-center bric tracking-tighter ${shouldAnimate.current ? "enter-blur" : ""}`}
           >
-            Welcome, Caretaker
+            Welcome, Caregiver
           </h1>
         )}
 
@@ -316,7 +316,7 @@ function Dashboard() {
             </div>
             <img
               src={book}
-              alt="Caretaker Guide"
+              alt="Caregiver Guide"
               className="pointer-events-none absolute right-6 top-1/2 w-42 -translate-y-1/2"
             />
           </div>

@@ -17,7 +17,7 @@ const FAILURES: [RegExp, string][] = [
   [/key/i, "Browsie's AI key isn't working, so I couldn't do that."],
 ];
 
-// "The Google Calendar API isn't turned on…", and name the service, so caretaker knows which (although user may need to inform caretaker).
+// "The Google Calendar API isn't turned on…", and name the service, so the caregiver knows which (although the user may need to tell the caregiver).
 const disabledService = (error: string) => /The (Gmail|Google Calendar|Google Drive) API isn't turned on/i.exec(error)?.[1];
 
 const failureText = (error: string | undefined) => {

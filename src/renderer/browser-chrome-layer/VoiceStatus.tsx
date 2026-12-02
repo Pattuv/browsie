@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// What the voice layer is doing, for a caretaker watching: Browsie working (Space stops it) or waiting for
+// What the voice layer is doing, for a caregiver watching: Browsie working (Space stops it) or waiting for
 // an answer. Hidden when idle. Announced to screen readers as it changes.
 
 const LABELS: Record<Exclude<VoiceMode, 'idle'>, string> = {
