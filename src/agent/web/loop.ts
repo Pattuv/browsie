@@ -141,21 +141,6 @@ export const runWebTask = async (task: WebTask, deps: LoopDeps): Promise<TaskRes
     return observation.needsScreenshot ? deps.web.observe(true) : observation;
   };
 
-  // The page is asking for a file: the user picks one from Browsie's folder, never the model. (WIP feature NOT DONE)
-  const handleFileChooser = async (): Promise<string> => {
-    const files = await deps.web.listFiles();
-    if (files.length === 0) {
-      deps.emit({ type: 'request_help', reason: 'The page wants a file, but your Browsie Downloads folder is empty. Put the file there, then tell me.' });
-      await answer();
-      return 'The user was asked to add the file to the Browsie Downloads folder.';
-    }
-    const reply = await ask('Which file should I attach?', files.slice(0, 5));
-    const name = files.find((file) => reply.text.toLowerCase().includes(file.toLowerCase()));
-    if (!name || !reply.sourceId) return `The user answered ${JSON.stringify(reply.text)}, which isn't one of the files, so nothing was attached.`;
-    const chosen = await deps.web.chooseFile(name, reply.sourceId);
-    return chosen.ok ? `Attached ${name}, as the user chose.` : `Couldn't attach ${name}: ${chosen.message ?? 'refused'}.`;
-  };
-
   try {
     let observation = await observe();
     let messages = fresh(observation);
@@ -324,10 +309,6 @@ export const runWebTask = async (task: WebTask, deps: LoopDeps): Promise<TaskRes
 
       observation = response.observation;
       const notes = [describeResult(outcome), response.stop ? `Stopped: ${response.stop.message}` : ''];
-      if (observation.fileChooser) {
-        notes.push(await handleFileChooser());
-        observation = await observe();
-      }
       respond(notes.filter(Boolean).join('\n'), observation);
 
       if (historySize(messages) > HISTORY_LIMIT) messages = fresh(observation, { plan, progress });

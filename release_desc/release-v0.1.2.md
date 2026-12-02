@@ -39,7 +39,7 @@ The first release of Browsie with installers for Windows and macOS. Browsie is a
 - **Hands off settings:** the agent can't change Browsie's settings, lockdown, AI key, site permissions, or sign-in, and can't clear data.
 - **Isolated agent:** the agent runs in a separate process with no API keys and no Electron access.
 - **SafeSearch on by default** for Google, Bing, and DuckDuckGo.
-- **Safe downloads:** files go to one folder per account, and executable files are blocked. Uploads can only come from that same folder.
+- **Safe downloads:** files go to one folder per account, and executable files are blocked.
 - **Site permissions:** camera, microphone, location, and notifications are blocked unless allowed for a site.
 
 ### Privacy
