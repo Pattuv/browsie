@@ -1,8 +1,8 @@
-# Next steps: finishing Cirrus (v0.1.2 beta)
+# Next steps: finishing Cirrus (v0.1.0 beta)
 
 Cirrus ships as an **unverified-OAuth beta**. Google verification, code-signing certificates and auto-updates come after it (see "After Cirrus").
 
-Status as of Dec 2, 2026: `main` is at 0.1.2, and the release notes are in `release_desc/release-v0.1.2.md`. Nothing is built or tagged yet.
+Status as of Dec 2, 2026: `main` is at 0.1.0, and the release notes are in `release_desc/release-v0.1.0.md`. Nothing is built or tagged yet.
 
 ---
 
@@ -51,7 +51,7 @@ None of these have automated tests that run Electron.
 - [ ] **Mic setup step:** the permission prompt, the denied state, and the "Open Settings" link, on both operating systems.
 
 ### 6. Tag and publish
-- [ ] Tag `cirrus-v0.1.2` on the commit you built from, and publish the GitHub release with `release_desc/release-v0.1.2.md` and the installers attached.
+- [ ] Tag `cirrus-v0.1.0` on the commit you built from, and publish the GitHub release with `release_desc/release-v0.1.0.md` and the installers attached.
   - **Naming:** the existing tag is `v0.1.1`. Pick one scheme and keep it from here on.
 - [ ] Ask anyone still on v0.1.1 to update. v0.1.1 has the Drive-sync bug that overwrites the settings backup.
 

@@ -1,12 +1,12 @@
-# Browsie Cirrus v0.1.2 (beta)
+# Browsie Cirrus v0.1.0 (beta)
 
 The first release of Browsie with installers for Windows and macOS. Browsie is a voice-controlled AI browser for blind and low-vision users. A sighted caregiver sets it up, and then the person using it controls everything by voice.
 
 > **Note:** Browsie is in beta. The installers aren't code-signed yet, so Windows and macOS show a warning the first time Browsie opens. On Windows, click **More info**, then **Run anyway**. On macOS, try to open Browsie once, then go to System Settings → Privacy & Security, click **Open Anyway** next to the Browsie message, and confirm. See the [Setup Guide](https://browsie.org/setup-guide) for setting Browsie up.
 
 ## Download
-- **Windows:** run `Browsie-0.1.2 Setup.exe`. It installs Browsie and adds it to the Start menu.
-- **macOS:** unzip `Browsie-darwin-<arch>-0.1.2.zip` and move Browsie to Applications. Download `arm64` for Apple silicon Macs and `x64` for Intel Macs.
+- **Windows:** run `Browsie-0.1.0 Setup.exe`. It installs Browsie and adds it to the Start menu.
+- **macOS:** unzip `Browsie-darwin-<arch>-0.1.0.zip` and move Browsie to Applications. Download `arm64` for Apple silicon Macs and `x64` for Intel Macs.
 
 ## What's included
 
