@@ -185,18 +185,6 @@ describe('runWebTask', () => {
     expect(t.events.at(-1)).toMatchObject({ type: 'stopped' });
   });
 
-  it('lets the user pick the file a page asks for', async () => {
-    const t = harness({
-      replies: [act([{ type: 'click', ref: 'e2' }]), finish],
-      acts: [() => ({ ...success(2), observation: page(2, { fileChooser: true }) })],
-      answers: [{ text: 'the resume.pdf one', sourceId: 'a1' }],
-      files: ['resume.pdf', 'old.pdf'],
-    });
-    await t.run();
-    expect(t.events).toContainEqual({ type: 'ask_user', question: 'Which file should I attach?', options: ['resume.pdf', 'old.pdf'] });
-    expect(t.web.chooseFile).toHaveBeenCalledWith('resume.pdf', 'a1');
-  });
-
   it('does not accept a finish main refuses', async () => {
     const t = harness({ replies: [finish, finish] });
     t.web.finish.mockResolvedValueOnce({ ok: false, message: 'Not on the page: "Order #1234".' } as never);

@@ -1,4 +1,3 @@
-import { app } from 'electron';
 import { getAccountId, onSessionChange } from '../auth/session';
 import { openRouterFetch, readManagementAccess } from './aiKey';
 
@@ -70,11 +69,6 @@ const fetchUsage = async (accountId: string): Promise<AiUsage> => {
 
   const creditsBody = (await creditsResponse.json()) as { data?: { total_credits: number; total_usage: number } };
   const keyBody = (await keyResponse.json()) as { data?: KeyInfo };
-  // TEMP: diagnosing $0 available. Neither response holds a usable key (the label is masked). Dev builds only.
-  if (!app.isPackaged) {
-    console.log('[ai-usage] /credits', JSON.stringify(creditsBody));
-    console.log('[ai-usage] /keys/<hash>', JSON.stringify(keyBody));
-  }
   const credits = creditsBody.data;
   const info = keyBody.data;
 
