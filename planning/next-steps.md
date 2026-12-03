@@ -52,8 +52,7 @@ None of these have automated tests that run Electron.
 
 ### 6. Tag and publish
 - [ ] Tag `cirrus-v0.1.0` on the commit you built from, and publish the GitHub release with `release_desc/release-v0.1.0.md` and the installers attached.
-  - **Naming:** the existing tag is `v0.1.1`. Pick one scheme and keep it from here on.
-- [ ] Ask anyone still on v0.1.1 to update. v0.1.1 has the Drive-sync bug that overwrites the settings backup.
+  - **Naming:** v0.1.0 is the first release, so pick one tag scheme (`v0.1.0` or `cirrus-v0.1.0`) and keep it from here on.
 
 ---
 
@@ -61,7 +60,6 @@ None of these have automated tests that run Electron.
 
 | Gap | Impact | Where |
 |---|---|---|
-| A v0.1.1 install skips settings sync from accounts that also use 0.1.2 and had a saved mode | Few users, and they go away once everyone updates | `localStore.ts` |
 | Settings backups already overwritten by the old sync bug | Can't be recovered. Bookmarks and history weren't affected | — |
 | Closing the whole window, or navigating away, during Google sign-in doesn't ask first | The user loses the sign-in. They can redo it from Settings | `tabs.ts` |
 | If the agent closes the sign-in tab and the user keeps it, the agent still says it's closed | Confusing, not harmful | `tabs.ts` |
