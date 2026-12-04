@@ -93,6 +93,7 @@ out/
 
 # Local planning (Nimbalyst)
 /nimbalyst-local/
+/planning/
 
 # Local reference material
 /reference/
