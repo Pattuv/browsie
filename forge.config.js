@@ -5,21 +5,12 @@ const devAppName = require('./devscripts/devAppName');
 const ICONS_DIR = 'src/renderer/assets/icons';
 const LINUX_ICONS_DIR = `${ICONS_DIR}/linux/icons`;
 
-// Shared by the .deb and .rpm. They install as `browsie-browser` (the package.json name), which
-// `desktopName` in package.json must match, or Linux can't tie the running app to its icon.
-const linuxInstallerOptions = {
-  // The packaged executable is named after productName, not the package.json name.
-  bin: 'Browsie',
-  categories: ['Network', 'WebBrowser'],
-  icon: Object.fromEntries(
-    [16, 32, 48, 64, 128, 256, 512].map((size) => [`${size}x${size}`, `${LINUX_ICONS_DIR}/${size}x${size}.png`]),
-  ),
-};
-
 module.exports = {
   packagerConfig: {
     asar: true,
-    // No extension: the packager adds .icns on macOS and .ico on Windows. Linux ignores this.
+    // No extension: the packager adds .ico on Windows. Linux ignores this. On macOS it uses both
+    // icon.icon (Icon Composer, compiled with Xcode 26's actool, shown on macOS 26+) and icon.icns
+    // (older macOS). The .icns and dock.png are rendered from icon.icon, so redo them when it changes.
     icon: process.platform === 'darwin' ? `${ICONS_DIR}/macos/icon` : `${ICONS_DIR}/windows/icon`,
     // Linux can't embed an icon in the app, so ship it for src/main/windows.ts to load.
     extraResource: process.platform === 'linux' ? [`${LINUX_ICONS_DIR}/512x512.png`] : [],
@@ -45,16 +36,6 @@ module.exports = {
     {
       name: '@electron-forge/maker-zip',
       platforms: ['darwin'],
-    },
-    {
-      name: '@electron-forge/maker-deb',
-      platforms: ['linux'],
-      config: { options: linuxInstallerOptions },
-    },
-    {
-      name: '@electron-forge/maker-rpm',
-      platforms: ['linux'],
-      config: { options: linuxInstallerOptions },
     },
   ],
   plugins: [
