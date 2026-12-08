@@ -4,6 +4,7 @@ import {
   decodeIdToken,
   DRIVE_APPDATA_SCOPE,
   exchangeCode,
+  grantsWorkspaceService,
   WORKSPACE_SCOPES,
   type WorkspaceService,
   fetchPictureDataUrl,
@@ -53,9 +54,9 @@ const toAuthSession = (live: LiveSession | null): AuthSession =>
         pictureDataUrl: live.vault.pictureDataUrl,
         syncEnabled: hasDriveAccess(live),
         googleServices: {
-          gmail: live.vault.scopes.includes(WORKSPACE_SCOPES.gmail),
-          calendar: live.vault.scopes.includes(WORKSPACE_SCOPES.calendar),
-          drive: live.vault.scopes.includes(WORKSPACE_SCOPES.drive),
+          gmail: grantsWorkspaceService(live.vault.scopes, 'gmail'),
+          calendar: grantsWorkspaceService(live.vault.scopes, 'calendar'),
+          drive: grantsWorkspaceService(live.vault.scopes, 'drive'),
         },
         rememberedOnDevice: live.persisted,
         // Looked up here so the account ID stays in main; the renderer only learns the answer.
@@ -177,7 +178,7 @@ export const signIn = (onBrowserReturned?: () => void) => {
 // --- Gmail, Calendar and Drive for the INFO lane ---
 
 export const hasWorkspaceAccess = (service: WorkspaceService) =>
-  current !== null && current.vault.scopes.includes(WORKSPACE_SCOPES[service]);
+  current !== null && grantsWorkspaceService(current.vault.scopes, service);
 
 export const workspaceAccess = () =>
   Object.fromEntries((Object.keys(WORKSPACE_SCOPES) as WorkspaceService[]).map((service) => [service, hasWorkspaceAccess(service)])) as Record<

@@ -12,10 +12,21 @@ const SCOPES = ['openid', 'profile', 'email', DRIVE_APPDATA_SCOPE];
 // Gmail scopes are "restricted": fine for test users, but public release needs Google's verification.
 export const WORKSPACE_SCOPES = {
   gmail: 'https://www.googleapis.com/auth/gmail.modify',
-  calendar: 'https://www.googleapis.com/auth/calendar',
+  // Events only: Browsie never touches calendar settings or other calendars' sharing, and the narrower
+  // scope is easier to justify in Google's verification.
+  calendar: 'https://www.googleapis.com/auth/calendar.events',
   drive: 'https://www.googleapis.com/auth/drive',
 } as const;
 export type WorkspaceService = keyof typeof WORKSPACE_SCOPES;
+
+// Broader scopes older versions asked for. They still cover everything the service needs, so accounts that
+// granted one stay connected instead of being asked again.
+const LEGACY_WORKSPACE_SCOPES: Partial<Record<WorkspaceService, readonly string[]>> = {
+  calendar: ['https://www.googleapis.com/auth/calendar'],
+};
+
+export const grantsWorkspaceService = (grantedScopes: readonly string[], service: WorkspaceService) =>
+  [WORKSPACE_SCOPES[service], ...(LEGACY_WORKSPACE_SCOPES[service] ?? [])].some((scope) => grantedScopes.includes(scope));
 
 export type TokenResponse = {
   access_token: string;
