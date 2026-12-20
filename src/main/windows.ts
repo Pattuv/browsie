@@ -202,6 +202,33 @@ app.on("before-quit", () => {
 
 export const getBrowserWindow = () => browserWindow;
 
+// macOS: the Dashboard's close button hides it and Browsie keeps running in the Dock, like other Mac apps.
+// A full-screen window would leave an empty Space behind, so leave full screen first.
+const hideInsteadOfClose = (window: BrowserWindow) => {
+  if (window.isFullScreen()) {
+    window.once("leave-full-screen", () => window.hide());
+    window.setFullScreen(false);
+    return;
+  }
+
+  window.hide();
+};
+
+// Clicking the Dock icon with no window showing brings the Dashboard back (or a new one, if it's gone).
+export const reopenFromDock = () => {
+  if (browserWindow || holdingLastWindow) {
+    return;
+  }
+
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.show();
+    mainWindow.focus();
+    return;
+  }
+
+  createMainWindow();
+};
+
 export const createMainWindow = () => {
   mainWindow = new BrowserWindow({
     width: 1250,
@@ -221,6 +248,22 @@ export const createMainWindow = () => {
   lockNavigation(mainWindow.webContents);
   wireWindowStateEvents(mainWindow);
   loadRenderer(mainWindow);
+
+  // macOS: the red button and Command-W hide the Dashboard. Command-Q still quits: before-quit sets
+  // `quitting` before any window closes. openBrowser's close is let through via holdingLastWindow.
+  // Windows has no tray icon to bring a hidden window back, so there it really closes.
+  if (isMac) {
+    const dashboard = mainWindow;
+    dashboard.on("close", (event) => {
+      if (quitting || holdingLastWindow) {
+        return;
+      }
+
+      event.preventDefault();
+      hideInsteadOfClose(dashboard);
+    });
+  }
+
   mainWindow.on("closed", () => {
     mainWindow = null;
   });

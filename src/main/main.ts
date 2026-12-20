@@ -12,7 +12,7 @@ import { startSync } from './data/syncEngine';
 import { registerIpc } from './ipc';
 import { startSystemVolume, stopSystemVolume } from './systemVolume';
 import { startVoice } from './voice';
-import { createWindow, getBrowserWindow, setAppMenu, setDevDockIcon, shouldQuitOnLastWindow } from './windows';
+import { createWindow, getBrowserWindow, reopenFromDock, setAppMenu, setDevDockIcon, shouldQuitOnLastWindow } from './windows';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -65,6 +65,9 @@ app.whenReady().then(() => {
 // History saves a few seconds after each visit; don't lose the last few when quitting.
 app.on('will-quit', flushHistory);
 app.on('will-quit', stopSystemVolume);
+
+// macOS: clicking the Dock icon while the Dashboard is hidden.
+app.on('activate', reopenFromDock);
 
 app.on('window-all-closed', () => {
   // Held false for the beat between the Dashboard closing and the browser opening.
