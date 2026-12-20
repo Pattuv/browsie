@@ -44,7 +44,7 @@ The first release of Browsie with installers for Windows and macOS. Browsie is a
 
 ### Privacy
 - **No-retention AI routing:** every OpenRouter request (models, transcription, and speech) asks for providers that don't keep or train on your data.
-- **Card numbers are masked:** a card number in any form field reaches the AI as its last four digits only.
+- **Card numbers are masked:** a card number in any form field reaches the AI as its last four digits only. This covers page text, not screenshots (see Known limitations).
 - **Audio isn't saved:** recordings stay in memory and are sent only for transcription.
 - **No analytics or tracking.**
 - **Per-account memory:** the agent forgets recent conversation when a different account signs in or the current one signs out.
@@ -72,3 +72,8 @@ The first release of Browsie with installers for Windows and macOS. Browsie is a
 - No automatic updates. Install new versions by hand.
 - Google shows an "unverified app" warning when connecting Gmail, Calendar and Drive. Google's verification is in progress.
 - Full WCAG compliance is still in progress.
+- **Screenshots aren't masked.** When a page has too little text for Browsie to work from, it sends a screenshot of the visible page to the AI. A card number showing on screen can appear in that screenshot.
+- **Downloads made while signed out stay on the computer.** They're kept in a separate guest folder that "Remove my data" doesn't delete. A factory reset does.
+- **Drive backups stay in Google Drive.** Signing out with "Remove my data" and a factory reset don't delete the backup files. To delete them, go to drive.google.com → Settings → Manage apps, find Browsie, and choose **Delete hidden app data**.
+- **Closing the window during the first Google sign-in doesn't ask first.** Closing the sign-in tab asks, but closing the whole window or going to another page doesn't. Sign in again from Settings → Integrations.
+- **Switching to dark mode can interrupt the agent once.** The first Google search after an appearance change reloads to turn dark, which can cut off a step Browsie was taking on that page. Ask again and it carries on.
