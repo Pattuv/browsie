@@ -1,6 +1,9 @@
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
+const { execFileSync } = require('node:child_process');
+const path = require('node:path');
 const devAppName = require('./devscripts/devAppName');
+const { productName } = require('./package.json');
 
 const ICONS_DIR = 'src/renderer/assets/icons';
 const LINUX_ICONS_DIR = `${ICONS_DIR}/linux/icons`;
@@ -19,6 +22,29 @@ module.exports = {
     // macOS: the line shown in the microphone prompt. Without it, macOS refuses the mic outright.
     extendInfo: {
       NSMicrophoneUsageDescription: 'Browsie listens while you hold the spacebar, so you can tell it what to do.',
+    },
+    // macOS: an ad-hoc ("-") signature, no Apple Developer certificate needed. Packaging changes the app
+    // after Electron signed it, and a downloaded app with a broken signature shows "Browsie is damaged"
+    // with no way to open it. Ad-hoc, it gets the usual "Open Anyway" in Privacy & Security instead.
+    // Hardened runtime is off: it's only needed for notarization, and it would block the mic without the
+    // audio-input entitlement. Switch both when signing with a Developer ID.
+    osxSign: {
+      identity: '-',
+      identityValidation: false,
+      optionsForFile: () => ({ hardenedRuntime: false }),
+    },
+  },
+  hooks: {
+    // Fail the build if the signature is broken, rather than ship an app macOS calls damaged.
+    postPackage: async (_config, { platform, outputPaths }) => {
+      if (platform !== 'darwin') {
+        return;
+      }
+
+      for (const outputPath of outputPaths) {
+        const app = path.join(outputPath, `${productName}.app`);
+        execFileSync('codesign', ['--verify', '--deep', '--strict', '--verbose=2', app], { stdio: 'inherit' });
+      }
     },
   },
   rebuildConfig: {},
