@@ -7,6 +7,7 @@ import { configureWebSession, setWebAccount } from './browser/webSession';
 import { setBookmarksAccount } from './data/bookmarks';
 import { flushHistory, setHistoryAccount } from './data/history';
 import { loadLocalStore } from './data/localStore';
+import { finishPendingFactoryReset } from './factoryReset';
 import { startWebTheme } from './browser/webTheme';
 import { startSync } from './data/syncEngine';
 import { registerIpc } from './ipc';
@@ -17,6 +18,9 @@ import { createWindow, getBrowserWindow, reopenFromDock, setAppMenu, setDevDockI
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
   app.quit();
+} else {
+  // A factory reset quit Browsie last time: delete all of its data before anything loads.
+  finishPendingFactoryReset();
 }
 
 // Safety net for every page Electron ever creates, ours or a website's: no <webview> tags and no

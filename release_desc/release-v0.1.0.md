@@ -49,7 +49,7 @@ The first release of Browsie with installers for Windows and macOS. Browsie is a
 - **No analytics or tracking.**
 - **Per-account memory:** the agent forgets recent conversation when a different account signs in or the current one signs out.
 - **Remove my data:** signing out with "Remove my data from this device" deletes that account's cookies, logins, bookmarks, history, downloads, and AI key from the computer.
-- **Factory reset** does all of that and also revokes Browsie's Google access.
+- **Factory reset** deletes everything Browsie saved on the computer, for every account, revokes Browsie's Google access, and closes Browsie. The next time it opens, it starts like a fresh install.
 
 ### Browser
 - Tabs, a toolbar with address suggestions, a bookmarks bar, and History, Bookmarks and New Tab pages.

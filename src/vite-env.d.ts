@@ -89,7 +89,7 @@ interface BrowsieAuthAPI {
     cap: { limit: number; reset: AiResets | null },
   ) => Promise<'saved' | 'invalid' | 'invalid-cap' | 'rejected' | 'not-management' | 'offline' | 'unavailable' | 'no-key'>;
   // removeDeviceData also deletes this account's web logins, cookies and site data from this computer.
-  // resetSetup also forgets that this account finished setup, so its next sign-in goes through setup again.
+  // resetSetup is factory reset: it also quits Browsie, and the next launch deletes everything it saved.
   signOut: (options?: { removeDeviceData?: boolean; resetSetup?: boolean }) => Promise<void>;
   // Whether Browsie's browser is signed in to Google websites (Gmail, YouTube…). Null while unknown.
   // Separate from connectGoogle, which is Browsie's own access to Gmail, Calendar and Drive.

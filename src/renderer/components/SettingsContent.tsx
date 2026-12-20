@@ -112,10 +112,10 @@ function FactoryResetDialog({ open, onClose }: { open: boolean; onClose: () => v
         Are you sure?
       </h2>
       <p className="mt-3 text-sm leading-relaxed tracking-tight text-zinc-600">
-        This signs you out and takes you back to the sign-in screen. It deletes the AI key saved here and
-        forgets that you finished setup, so you&rsquo;ll set Browsie up again after you sign in. Your
-        bookmarks, history, and the websites you&rsquo;re signed in to stay on this computer. Your Google
-        account is not deleted.
+        This deletes everything Browsie saved on this computer: your sign-in, AI key, bookmarks, history,
+        downloads, and the websites you&rsquo;re signed in to. It also removes Browsie&rsquo;s access to your
+        Google account, then closes Browsie. Next time you open it, you&rsquo;ll set it up from the start.
+        Your Google account is not deleted.
       </p>
       <div className="mt-4 flex gap-2">
         <button

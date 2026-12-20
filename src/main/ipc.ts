@@ -6,6 +6,7 @@ import { getData, updateData } from './data/localStore';
 import { removeAiKey, replaceManagementKey, saveAiKey, updateAiCap } from './data/aiKey';
 import { clearAiUsageCache, getAiUsage } from './data/openRouterUsage';
 import { removeLibraryData } from './data/libraryPaths';
+import { quitForFactoryReset } from './factoryReset';
 import { getSyncStatus, uploadBeforeRemoving } from './data/syncEngine';
 import {
   activateTab,
@@ -266,9 +267,9 @@ export const registerIpc = () => {
 
     await revoked;
 
-    // Factory reset leaves the browser. Closing it opens the main window, which is now the sign-in screen.
+    // Factory reset quits Browsie, and the next launch deletes everything it saved and starts fresh.
     if (resetSetup) {
-      getBrowserWindow()?.close();
+      quitForFactoryReset();
     }
   });
 };
