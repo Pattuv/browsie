@@ -4,9 +4,42 @@ The first release of Browsie with installers for Windows and macOS. Browsie is a
 
 > **Note:** Browsie is in beta. The installers aren't code-signed yet, so Windows and macOS show a warning the first time Browsie opens. On Windows, click **More info**, then **Run anyway**. On macOS, try to open Browsie once, then go to System Settings → Privacy & Security, click **Open Anyway** next to the Browsie message, and confirm. See the [Setup Guide](https://browsie.org/setup-guide) for setting Browsie up.
 
-## Download
-- **Windows:** run `Browsie-0.1.0 Setup.exe`. It installs Browsie and adds it to the Start menu.
-- **macOS:** unzip `Browsie-darwin-<arch>-0.1.0.zip` and move Browsie to Applications. Download `arm64` for Apple silicon Macs and `x64` for Intel Macs.
+## Run it from source
+The Windows and macOS installers are published in their own releases. To run this version from source in dev mode instead:
+
+1. **Install [Node.js](https://nodejs.org/) and [Git](https://git-scm.com/).**
+2. **Get the code at this release and install its dependencies:**
+
+   ```bash
+   git clone https://github.com/Pattuv/browsie.git
+   cd browsie
+   git checkout v0.1.0
+   npm install
+   ```
+
+3. **Add your Google OAuth client.** Sign-in needs an OAuth client that isn't in the repo. Create a **Desktop app** client in Google Cloud Console with the Gmail, Google Calendar and Google Drive APIs turned on. The README's Installation section has the full steps. Then create a `.env` file in the `browsie` folder:
+
+   ```bash
+   GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=your-client-secret
+   ```
+
+   `.env` stays on your computer. The OpenRouter key is entered later, inside the app.
+
+4. **Start Browsie:**
+
+   ```bash
+   npm start
+   ```
+
+   Setup starts on the first launch, the same as an installed copy. The dev version and an installed copy share the same saved data, so if you've used Browsie before, it opens already set up. To start fresh, use **Factory reset** in Settings.
+
+5. **Run the tests** (optional):
+
+   ```bash
+   npm run typecheck
+   npm test
+   ```
 
 ## What's included
 
